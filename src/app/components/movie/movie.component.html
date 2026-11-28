@@ -1,0 +1,100 @@
+<h2 class="text-center bg-dark text-white py-2">MOVIE CRUD</h2>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 mb-4 offset-2">
+            <div class="card bg-light shadow">
+                <div class="card-body">
+                    <h4 class="text-center">Movie Form</h4>
+                    <div class="form-group">
+                        <label for="movieName">Movie Name :</label>
+                        <input type="text" class="form-control" #movieName>
+                    </div>
+                    <div class="form-group">
+                        <label for="movieImg">Movie Image :</label>
+                        <input type="url" class="form-control" #movieImg>
+                    </div>
+                    <div class="form-group">
+                        <label for="movieDescription">Movie Description :</label>
+                        <input type="text" class="form-control" #movieDescription>
+                    </div>
+                    <div class="form-group">
+                        <label for="movieRating">Movie Rating :</label>
+                        <select class="form-control" #movieRating>
+                            <option value="">Select</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="releasedAt">ReleasedAt :</label>
+                        <input type="datetime-local" class="form-control" #releasedAt>
+                    </div>
+
+                    <button (click)="onAddMovie()" *ngIf="!isInEditMode" mat-raised-button class="btn btn-block" color="primary">Add
+                        Movie</button>
+
+                    <button (click)="onUpdateMovie()" *ngIf="isInEditMode" mat-raised-button class="btn btn-block" color="primary">Update
+                        Movie</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="movieArr.length > 0; else noMovie">
+        <div class="col-md-4" *ngFor="let movie of movieArr">
+            <div class="card shadow h-100">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between">
+                        <h4 class="movie-title">{{movie.movieName}}</h4>
+                        <h5>
+                            <span class="badge" [ngClass]="{
+                                 'badge-danger' : movie.movieRating == 1 || movie.movieRating == 2 ,
+
+                                 'badge-warning' : movie.movieRating == 3 ,
+
+                                 'badge-success' : movie.movieRating == 4 || movie.movieRating == 5}">{{movie.movieRating}}
+                            </span>
+                        </h5>
+                    </div>
+
+                    <small class="text-muted">
+                        Released: {{movie.releasedAt | date: 'dd MMM yyyy'}} 
+                    </small>
+
+                    <div *ngIf="movie.updatedAt">
+                        <small class="text-info">
+                            Updated: {{movie.updatedAt | date: 'dd MMM yyyy, hh:mm a'}}
+                        </small>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="movie-container">
+                        <img [src]="movie.movieImg" [alt]="movie.movieName" class="movie-img">
+
+                        <div class="movie-overlay">
+                            <h5>{{movie.movieName}}</h5>
+                            <p>{{movie.movieDescription}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button (click)="onEditMovie(movie)" mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+
+                    <button (click)="onDeleteMovie(movie.movieId)" mat-mini-fab color="warn">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #noMovie>
+        <p class="alert alert-info text-center">No movie added yet!</p>
+    </ng-template>
+</div>
